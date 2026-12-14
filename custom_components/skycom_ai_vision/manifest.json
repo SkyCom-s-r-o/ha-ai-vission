@@ -1,0 +1,17 @@
+{
+  "domain": "skycom_ai_vision",
+  "name": "AI Vision by SkyCom",
+  "codeowners": [
+    "@SkyCom-s-r-o"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "camera"
+  ],
+  "documentation": "https://github.com/SkyCom-s-r-o/ha-ai-vission",
+  "issue_tracker": "https://github.com/SkyCom-s-r-o/ha-ai-vission/issues",
+  "integration_type": "device",
+  "iot_class": "cloud_push",
+  "requirements": [],
+  "version": "0.1.0"
+}

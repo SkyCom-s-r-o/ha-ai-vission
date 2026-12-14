@@ -40,6 +40,7 @@ class Metric(VisionEntity,SensorEntity):
 class CategoryValue(VisionEntity,SensorEntity):
     def __init__(self,c,k,v):
         super().__init__(c,k+"_count" if v["type"]=="count" else k,None if k in BUILTINS else v["name"]+(" count" if v["type"]=="count" else ""))
+        self._attr_unique_id=f'{c.entry.entry_id}_category_{v["type"]}_{k}'
         self.category=k
         if v["type"]=="count":
             self._attr_state_class=SensorStateClass.MEASUREMENT

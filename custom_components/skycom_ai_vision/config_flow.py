@@ -40,9 +40,10 @@ def form(current, initial):
         ("monthly_budget",number(.1,10000,.1)),("max_side",number(320,1600,32)),
         ("deduplicate",selector.BooleanSelector()),("keep_image",selector.BooleanSelector()),
         ("history",selector.BooleanSelector()),("enabled",selector.BooleanSelector()),
-        ("categories",multiline),("masks",multiline),("crop",text),("cloud_consent",selector.BooleanSelector())
+        ("categories",multiline),("masks",multiline),("cloud_consent",selector.BooleanSelector())
     ]:
         key,value=req(k,s);fields[key]=value
+    fields[vol.Optional('crop',default=current.get('crop',''))]=text
     return vol.Schema(fields)
 
 def check(hass, config):
@@ -103,7 +104,7 @@ class VisionOptions(config_entries.OptionsFlow):
         current=settings(self.config_entry)
         errors={}
         if user_input is not None:
-            data={**current,**{k:v for k,v in user_input.items() if k!="api_key" or v.strip()}}
+            data={**current,**{k:v for k,v in user_input.items() if k!="api_key" or (isinstance(v,str) and v.strip())}}
             error=check(self.hass,data)
             if not error:
                 data=normalize(data)

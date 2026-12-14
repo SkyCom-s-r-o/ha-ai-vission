@@ -138,6 +138,8 @@ class VisionCoordinator:
                     await asyncio.sleep(self.config["frame_gap"])
                 img=await async_get_image(self.hass,self.config["camera"],timeout=10)
                 images.append(await self.hass.async_add_executor_job(process_image,img.content,self.masks,self.crop,self.config["max_side"]))
+            if self.closed or not self.config["enabled"]:
+                return
             digest=sha256(b"".join(sha256(im).digest() for im in images)).digest()
             if reason!="manual" and self.config["deduplicate"] and digest==self.last_hash and self.result is not None and time.monotonic()-self.last_success<min(self.config["ttl"],120):
                 self.status="ready"
@@ -147,6 +149,8 @@ class VisionCoordinator:
                 self.status=error;self.invalidate();return
             # Persist reservation before the first network byte. An interrupted or uncertain request remains charged to the local budget.
             await self.store.async_save(self.ledger.data)
+            if self.closed or not self.config["enabled"]:
+                return
             self.status="analyzing"
             self.notify()
             api_start=time.monotonic()

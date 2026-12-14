@@ -12,6 +12,7 @@ class Detection(VisionEntity,BinarySensorEntity):
     _attr_icon="mdi:eye"
     def __init__(self,c,k,v):
         super().__init__(c,k,None if k in BUILTINS else v["name"])
+        self._attr_unique_id=f"{c.entry.entry_id}_category_{k}"
     @property
     def is_on(self):
         if self.coord.result is None:

@@ -7,7 +7,11 @@ async def async_setup_entry(hass,entry):
     coordinator=VisionCoordinator(hass,entry)
     await coordinator.load()
     entry.runtime_data=coordinator
-    await hass.config_entries.async_forward_entry_setups(entry,PLATFORMS)
+    try:
+        await hass.config_entries.async_forward_entry_setups(entry,PLATFORMS)
+    except Exception:
+        await coordinator.close()
+        raise
     entry.async_on_unload(entry.add_update_listener(_reload))
     coordinator.start()
     return True

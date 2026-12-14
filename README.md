@@ -59,7 +59,7 @@ Only off→on binary transitions trigger analysis. Events while busy or inside c
 
 ## Development
 
-Python, Home Assistant config entries and entity platforms, aiohttp and Pillow supplied by HA. No external API SDK dependencies. See .github/workflows/ci.yml for the pinned test environment. Tests use synthetic data and mocked API responses; no key is required and no camera image is sent to OpenAI in CI.
+Python, Home Assistant config entries and entity platforms, aiohttp supplied by HA and Pillow declared as an integration requirement. No external API SDK dependencies. See .github/workflows/ci.yml for the pinned test environment. Tests use synthetic data and mocked API responses; no key is required and no camera image is sent to OpenAI in CI.
 
 References: [HA config flows](https://developers.home-assistant.io/docs/core/integration/config_flow/), [HACS integration requirements](https://www.hacs.xyz/docs/publish/integration/), [OpenAI structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs), [pricing](https://developers.openai.com/api/docs/pricing). See LICENSE. The software license does not include free OpenAI usage.
 

@@ -1,9 +1,9 @@
 """AI Vision by SkyCom."""
 from homeassistant.helpers.storage import Store
 from .const import DOMAIN, PLATFORMS
-from .coordinator import VisionCoordinator
 
 async def async_setup_entry(hass,entry):
+    from .coordinator import VisionCoordinator
     coordinator=VisionCoordinator(hass,entry)
     await coordinator.load()
     entry.runtime_data=coordinator

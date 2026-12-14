@@ -12,6 +12,8 @@
   "issue_tracker": "https://github.com/SkyCom-s-r-o/ha-ai-vission/issues",
   "integration_type": "device",
   "iot_class": "cloud_polling",
-  "requirements": ["Pillow>=11.0.0"],
-  "version": "0.1.0"
+  "requirements": [
+    "Pillow>=11.0.0"
+  ],
+  "version": "0.1.1"
 }

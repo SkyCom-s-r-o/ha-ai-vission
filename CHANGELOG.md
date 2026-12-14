@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (branding)
+
+Add local Home Assistant brand icons at 256px and 512px.
+
 ## 0.1.0 — initial development version
 
 - Config entries per camera, optional HA binary sensor triggers, interval and manual analysis.

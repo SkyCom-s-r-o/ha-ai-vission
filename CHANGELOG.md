@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 — initial development version
+
+- Config entries per camera, optional HA binary sensor triggers, interval and manual analysis.
+- OpenAI Responses API, strict schema, built-in object categories and JSON-defined custom categories.
+- Per-camera cost reservation, persistent daily and monthly counters, request cooldown and backoff.
+- Binary/count/text/event/image/control entities; finite result validity.
+- Image masking, cropping, compression, opt-in last image in RAM.
+- Slovak and English translations, install instructions and example dashboard.
+- CI tests and downloadable build artifact; no Marketplace submission or tagged release.

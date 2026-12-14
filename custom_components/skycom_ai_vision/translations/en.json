@@ -1,0 +1,243 @@
+{
+  "title": "AI Vision by SkyCom",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add AI camera",
+        "description": "Choose a camera and optional binary sensors. Start with manual mode. Images are sent to OpenAI; use authorized sources only. Custom prices apply only outside the presets. JSON examples are in README.",
+        "data": {
+          "name": "Device name",
+          "camera": "Camera entity",
+          "api_key": "OpenAI API key",
+          "vehicle": "Vehicle detection entities",
+          "person": "Person detection entities",
+          "animal": "Animal detection entities",
+          "motion": "Motion detection entities",
+          "model": "AI model (or custom model ID)",
+          "input_rate": "Custom model input USD / million tokens",
+          "output_rate": "Custom model output USD / million tokens",
+          "language": "Description language (sk/en/cs)",
+          "mode": "Analysis mode",
+          "frames": "Snapshots per analysis",
+          "frame_gap": "Seconds between snapshots",
+          "cooldown": "Minimum seconds between analyses",
+          "interval": "Interval seconds",
+          "ttl": "Result validity seconds",
+          "daily_limit": "Daily API request limit",
+          "monthly_budget": "Monthly budget USD per camera",
+          "max_side": "Maximum image side in pixels",
+          "deduplicate": "Skip identical recent snapshots",
+          "keep_image": "Keep last masked image in memory",
+          "history": "Keep local metadata history",
+          "enabled": "Enable analysis",
+          "categories": "Custom categories (JSON array)",
+          "masks": "Privacy masks (JSON rectangles)",
+          "crop": "Crop rectangle (JSON, optional)",
+          "cloud_consent": "I authorize sending masked camera images to OpenAI"
+        }
+      }
+    },
+    "error": {
+      "consent": "Authorize sending camera images to OpenAI.",
+      "api_key": "Enter an API key.",
+      "invalid_config": "Check category, mask, crop JSON and model prices.",
+      "invalid_model": "Invalid model ID.",
+      "no_triggers": "Select a detection entity or manual/interval mode.",
+      "recursive_trigger": "Do not use AI Vision output entities as input."
+    },
+    "abort": {
+      "already_configured": "This camera is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AI Vision settings",
+        "description": "Choose a camera and optional binary sensors. Start with manual mode. Images are sent to OpenAI; use authorized sources only. Custom prices apply only outside the presets. JSON examples are in README. A blank key retains the current one.",
+        "data": {
+          "api_key": "OpenAI API key",
+          "vehicle": "Vehicle detection entities",
+          "person": "Person detection entities",
+          "animal": "Animal detection entities",
+          "motion": "Motion detection entities",
+          "model": "AI model (or custom model ID)",
+          "input_rate": "Custom model input USD / million tokens",
+          "output_rate": "Custom model output USD / million tokens",
+          "language": "Description language (sk/en/cs)",
+          "mode": "Analysis mode",
+          "frames": "Snapshots per analysis",
+          "frame_gap": "Seconds between snapshots",
+          "cooldown": "Minimum seconds between analyses",
+          "interval": "Interval seconds",
+          "ttl": "Result validity seconds",
+          "daily_limit": "Daily API request limit",
+          "monthly_budget": "Monthly budget USD per camera",
+          "max_side": "Maximum image side in pixels",
+          "deduplicate": "Skip identical recent snapshots",
+          "keep_image": "Keep last masked image in memory",
+          "history": "Keep local metadata history",
+          "enabled": "Enable analysis",
+          "categories": "Custom categories (JSON array)",
+          "masks": "Privacy masks (JSON rectangles)",
+          "crop": "Crop rectangle (JSON, optional)",
+          "cloud_consent": "I authorize sending masked camera images to OpenAI"
+        }
+      }
+    },
+    "error": {
+      "consent": "Authorize sending camera images to OpenAI.",
+      "api_key": "Enter an API key.",
+      "invalid_config": "Check category, mask, crop JSON and model prices.",
+      "invalid_model": "Invalid model ID.",
+      "no_triggers": "Select a detection entity or manual/interval mode.",
+      "recursive_trigger": "Do not use AI Vision output entities as input."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "vehicle": {
+        "name": "Vehicle"
+      },
+      "car": {
+        "name": "Car"
+      },
+      "person": {
+        "name": "Person"
+      },
+      "motorcycle": {
+        "name": "Motorcycle"
+      },
+      "bicycle": {
+        "name": "Bicycle"
+      },
+      "truck": {
+        "name": "Truck"
+      },
+      "bus": {
+        "name": "Bus"
+      },
+      "garbage_truck": {
+        "name": "Garbage truck"
+      },
+      "ambulance": {
+        "name": "Ambulance"
+      },
+      "police": {
+        "name": "Police vehicle"
+      },
+      "fire_truck": {
+        "name": "Fire truck"
+      },
+      "delivery_vehicle": {
+        "name": "Delivery vehicle"
+      },
+      "animal": {
+        "name": "Animal"
+      }
+    },
+    "sensor": {
+      "description": {
+        "name": "Description"
+      },
+      "last_analysis": {
+        "name": "Last analysis"
+      },
+      "status": {
+        "name": "Analysis status"
+      },
+      "api_calls_today": {
+        "name": "API calls today"
+      },
+      "monthly_cost": {
+        "name": "Monthly cost estimate"
+      },
+      "uncertain_cost": {
+        "name": "Unconfirmed cost reserve"
+      },
+      "latency": {
+        "name": "API latency"
+      },
+      "last_trigger": {
+        "name": "Last trigger"
+      },
+      "last_error": {
+        "name": "Last error"
+      },
+      "history": {
+        "name": "Detection history"
+      },
+      "vehicle_count": {
+        "name": "Vehicle count"
+      },
+      "car_count": {
+        "name": "Car count"
+      },
+      "person_count": {
+        "name": "Person count"
+      },
+      "motorcycle_count": {
+        "name": "Motorcycle count"
+      },
+      "bicycle_count": {
+        "name": "Bicycle count"
+      },
+      "truck_count": {
+        "name": "Truck count"
+      },
+      "bus_count": {
+        "name": "Bus count"
+      },
+      "garbage_truck_count": {
+        "name": "Garbage truck count"
+      },
+      "ambulance_count": {
+        "name": "Ambulance count"
+      },
+      "police_count": {
+        "name": "Police vehicle count"
+      },
+      "fire_truck_count": {
+        "name": "Fire truck count"
+      },
+      "delivery_vehicle_count": {
+        "name": "Delivery vehicle count"
+      },
+      "animal_count": {
+        "name": "Animal count"
+      }
+    },
+    "event": {
+      "detection": {
+        "name": "Detection event",
+        "state": {
+          "detection": "Detection"
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "Last detection image"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Analysis enabled"
+      }
+    },
+    "button": {
+      "analyze_now": {
+        "name": "Analyze now"
+      }
+    },
+    "number": {
+      "cooldown": {
+        "name": "Analysis cooldown"
+      }
+    },
+    "select": {
+      "model": {
+        "name": "AI model"
+      }
+    }
+  }
+}

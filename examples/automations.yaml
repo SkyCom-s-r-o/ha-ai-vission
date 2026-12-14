@@ -1,0 +1,15 @@
+# Paste into an automation YAML editor. Change camera entity ID and notification service as needed.
+alias: AI Vision - garbage truck observed
+description: A positive observation, not confirmed refuse collection.
+triggers:
+  - trigger: event
+    event_type: skycom_ai_vision_detection
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.camera == 'camera.tiguan_clear' and 'garbage_truck' in trigger.event.data.categories }}"
+actions:
+  - action: persistent_notification.create
+    data:
+      title: AI Vision - possible garbage truck
+      message: "{{ trigger.event.data.description }}"
+mode: single

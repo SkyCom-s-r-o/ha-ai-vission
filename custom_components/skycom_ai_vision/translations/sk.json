@@ -1,0 +1,243 @@
+{
+  "title": "AI Vision by SkyCom",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pridať AI kameru",
+        "description": "Vyber kameru a voliteľné binárne senzory. Pre prvý test odporúčame režim manual. Obraz bude odosielaný do OpenAI; použite iba oprávnené zdroje. Vlastné ceny platia len pre modely mimo predvolieb. JSON príklady sú v README.",
+        "data": {
+          "name": "Názov zariadenia",
+          "camera": "Entita kamery",
+          "api_key": "OpenAI API kľúč",
+          "vehicle": "Entity detekcie vozidiel",
+          "person": "Entity detekcie osôb",
+          "animal": "Entity detekcie zvierat",
+          "motion": "Entity detekcie pohybu",
+          "model": "AI model (alebo vlastné ID)",
+          "input_rate": "Vlastný model: vstup USD / milión tokenov",
+          "output_rate": "Vlastný model: výstup USD / milión tokenov",
+          "language": "Jazyk popisu (sk/en/cs)",
+          "mode": "Režim analýzy",
+          "frames": "Počet snímok na analýzu",
+          "frame_gap": "Sekundy medzi snímkami",
+          "cooldown": "Minimálne sekundy medzi analýzami",
+          "interval": "Interval v sekundách",
+          "ttl": "Platnosť výsledku v sekundách",
+          "daily_limit": "Denný limit API požiadaviek",
+          "monthly_budget": "Mesačný rozpočet USD na kameru",
+          "max_side": "Maximálna strana obrázka v pixeloch",
+          "deduplicate": "Vynechať identické nedávne snímky",
+          "keep_image": "Ponechať poslednú maskovanú snímku v pamäti",
+          "history": "Uchovávať lokálnu históriu metadát",
+          "enabled": "Zapnúť analýzu",
+          "categories": "Vlastné kategórie (JSON pole)",
+          "masks": "Masky súkromia (JSON obdĺžniky)",
+          "crop": "Orez (JSON obdĺžnik, voliteľné)",
+          "cloud_consent": "Súhlasím s odoslaním maskovaných snímok do OpenAI"
+        }
+      }
+    },
+    "error": {
+      "consent": "Pred použitím potvrď odosielanie obrazu do OpenAI.",
+      "api_key": "Zadaj API kľúč.",
+      "invalid_config": "Skontroluj JSON kategórií, masiek, orezu a ceny modelu.",
+      "invalid_model": "Neplatné ID modelu.",
+      "no_triggers": "Vyber aspoň jednu detekčnú entitu alebo manuálny/intervalový režim.",
+      "recursive_trigger": "Nepoužívaj výstupné entity AI Vision ako vstup."
+    },
+    "abort": {
+      "already_configured": "Táto kamera je už nakonfigurovaná."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavenia AI Vision",
+        "description": "Vyber kameru a voliteľné binárne senzory. Pre prvý test odporúčame režim manual. Obraz bude odosielaný do OpenAI; použite iba oprávnené zdroje. Vlastné ceny platia len pre modely mimo predvolieb. JSON príklady sú v README. Prázdny API kľúč ponechá existujúci.",
+        "data": {
+          "api_key": "OpenAI API kľúč",
+          "vehicle": "Entity detekcie vozidiel",
+          "person": "Entity detekcie osôb",
+          "animal": "Entity detekcie zvierat",
+          "motion": "Entity detekcie pohybu",
+          "model": "AI model (alebo vlastné ID)",
+          "input_rate": "Vlastný model: vstup USD / milión tokenov",
+          "output_rate": "Vlastný model: výstup USD / milión tokenov",
+          "language": "Jazyk popisu (sk/en/cs)",
+          "mode": "Režim analýzy",
+          "frames": "Počet snímok na analýzu",
+          "frame_gap": "Sekundy medzi snímkami",
+          "cooldown": "Minimálne sekundy medzi analýzami",
+          "interval": "Interval v sekundách",
+          "ttl": "Platnosť výsledku v sekundách",
+          "daily_limit": "Denný limit API požiadaviek",
+          "monthly_budget": "Mesačný rozpočet USD na kameru",
+          "max_side": "Maximálna strana obrázka v pixeloch",
+          "deduplicate": "Vynechať identické nedávne snímky",
+          "keep_image": "Ponechať poslednú maskovanú snímku v pamäti",
+          "history": "Uchovávať lokálnu históriu metadát",
+          "enabled": "Zapnúť analýzu",
+          "categories": "Vlastné kategórie (JSON pole)",
+          "masks": "Masky súkromia (JSON obdĺžniky)",
+          "crop": "Orez (JSON obdĺžnik, voliteľné)",
+          "cloud_consent": "Súhlasím s odoslaním maskovaných snímok do OpenAI"
+        }
+      }
+    },
+    "error": {
+      "consent": "Pred použitím potvrď odosielanie obrazu do OpenAI.",
+      "api_key": "Zadaj API kľúč.",
+      "invalid_config": "Skontroluj JSON kategórií, masiek, orezu a ceny modelu.",
+      "invalid_model": "Neplatné ID modelu.",
+      "no_triggers": "Vyber aspoň jednu detekčnú entitu alebo manuálny/intervalový režim.",
+      "recursive_trigger": "Nepoužívaj výstupné entity AI Vision ako vstup."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "vehicle": {
+        "name": "Vozidlo"
+      },
+      "car": {
+        "name": "Automobil"
+      },
+      "person": {
+        "name": "Osoba"
+      },
+      "motorcycle": {
+        "name": "Motocykel"
+      },
+      "bicycle": {
+        "name": "Bicykel"
+      },
+      "truck": {
+        "name": "Nákladné vozidlo"
+      },
+      "bus": {
+        "name": "Autobus"
+      },
+      "garbage_truck": {
+        "name": "Smetiarske vozidlo"
+      },
+      "ambulance": {
+        "name": "Sanitka"
+      },
+      "police": {
+        "name": "Policajné vozidlo"
+      },
+      "fire_truck": {
+        "name": "Hasičské vozidlo"
+      },
+      "delivery_vehicle": {
+        "name": "Kuriérske vozidlo"
+      },
+      "animal": {
+        "name": "Zviera"
+      }
+    },
+    "sensor": {
+      "description": {
+        "name": "Popis"
+      },
+      "last_analysis": {
+        "name": "Posledná analýza"
+      },
+      "status": {
+        "name": "Stav analýzy"
+      },
+      "api_calls_today": {
+        "name": "API volania dnes"
+      },
+      "monthly_cost": {
+        "name": "Mesačný odhad nákladov"
+      },
+      "uncertain_cost": {
+        "name": "Nepotvrdená rezervácia nákladov"
+      },
+      "latency": {
+        "name": "Latencia API"
+      },
+      "last_trigger": {
+        "name": "Posledný spúšťač"
+      },
+      "last_error": {
+        "name": "Posledná chyba"
+      },
+      "history": {
+        "name": "História detekcií"
+      },
+      "vehicle_count": {
+        "name": "Počet – Vozidlo"
+      },
+      "car_count": {
+        "name": "Počet – Automobil"
+      },
+      "person_count": {
+        "name": "Počet – Osoba"
+      },
+      "motorcycle_count": {
+        "name": "Počet – Motocykel"
+      },
+      "bicycle_count": {
+        "name": "Počet – Bicykel"
+      },
+      "truck_count": {
+        "name": "Počet – Nákladné vozidlo"
+      },
+      "bus_count": {
+        "name": "Počet – Autobus"
+      },
+      "garbage_truck_count": {
+        "name": "Počet – Smetiarske vozidlo"
+      },
+      "ambulance_count": {
+        "name": "Počet – Sanitka"
+      },
+      "police_count": {
+        "name": "Počet – Policajné vozidlo"
+      },
+      "fire_truck_count": {
+        "name": "Počet – Hasičské vozidlo"
+      },
+      "delivery_vehicle_count": {
+        "name": "Počet – Kuriérske vozidlo"
+      },
+      "animal_count": {
+        "name": "Počet – Zviera"
+      }
+    },
+    "event": {
+      "detection": {
+        "name": "Detekčná udalosť",
+        "state": {
+          "detection": "Detekcia"
+        }
+      }
+    },
+    "image": {
+      "last_detection": {
+        "name": "Posledná snímka"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Analýza zapnutá"
+      }
+    },
+    "button": {
+      "analyze_now": {
+        "name": "Analyzovať teraz"
+      }
+    },
+    "number": {
+      "cooldown": {
+        "name": "Interval medzi analýzami"
+      }
+    },
+    "select": {
+      "model": {
+        "name": "AI model"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Example view. Replace ALL entity IDs with IDs assigned on your HA device.
+title: AI Vision
+path: ai-vision
+icon: mdi:eye
+cards:
+  - type: picture-entity
+    entity: camera.tiguan_clear
+    name: Tiguan
+    camera_view: live
+  - type: entities
+    title: AI Vision by SkyCom
+    entities:
+      - switch.tiguan_ai_vision_analysis_enabled
+      - button.tiguan_ai_vision_analyze_now
+      - select.tiguan_ai_vision_ai_model
+      - number.tiguan_ai_vision_analysis_cooldown
+      - sensor.tiguan_ai_vision_analysis_status
+      - sensor.tiguan_ai_vision_description
+      - sensor.tiguan_ai_vision_last_analysis
+  - type: glance
+    title: Detected objects
+    entities:
+      - binary_sensor.tiguan_ai_vision_car
+      - binary_sensor.tiguan_ai_vision_person
+      - binary_sensor.tiguan_ai_vision_motorcycle
+      - binary_sensor.tiguan_ai_vision_garbage_truck
+      - binary_sensor.tiguan_ai_vision_ambulance
+      - binary_sensor.tiguan_ai_vision_police_vehicle
+  - type: entities
+    title: Cost and diagnostics
+    entities:
+      - sensor.tiguan_ai_vision_api_calls_today
+      - sensor.tiguan_ai_vision_monthly_cost_estimate
+      - sensor.tiguan_ai_vision_unconfirmed_cost_reserve
+      - sensor.tiguan_ai_vision_api_latency
+      - sensor.tiguan_ai_vision_last_error
+      - sensor.tiguan_ai_vision_detection_history

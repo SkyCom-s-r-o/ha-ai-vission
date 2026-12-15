@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Improve specialized refuse collection vehicle recognition with equipment and body-style cues, including OLO as supporting evidence.
+- Explicitly request overlapping classifications and propagate validated positive child counts to parent categories without double-counting.
+- Add regression tests for category overlap and generic truck false positives. No additional AI calls or default image-size changes.
+
 ## 0.1.1 (branding)
 
 Add local Home Assistant brand icons at 256px and 512px.

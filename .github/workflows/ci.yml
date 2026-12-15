@@ -35,13 +35,13 @@ jobs:
       - name: Package integration
         run: |
           mkdir -p dist
-          zip -r dist/ai-vision-by-skycom-0.1.0.zip custom_components/skycom_ai_vision LICENSE README.md docs examples hacs.json -x '*__pycache__*' '*.pyc'
+          zip -r dist/ai-vision-by-skycom-0.1.2.zip custom_components/skycom_ai_vision LICENSE README.md docs examples hacs.json -x '*__pycache__*' '*.pyc'
           unzip -t dist/ai-vision-by-skycom-0.1.0.zip
           cd dist
           sha256sum *.zip > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: AI-Vision-by-SkyCom-0.1.0
+          name: AI-Vision-by-SkyCom-0.1.2
           path: dist/
           retention-days: 30
           if-no-files-found: error

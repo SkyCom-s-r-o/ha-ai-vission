@@ -13,6 +13,11 @@ def payload(images,cats,config):
     language={"sk":"Slovak","en":"English","cs":"Czech"}[config["language"]]
     definitions=[{"id":k,"type":v["type"],"definition":v["prompt"]} for k,v in cats.items()]
     prompt=("Classify only visible objects and scene conditions in these successive camera snapshots. "
+            "Inspect specialized vehicle bodies and equipment even when vehicles are distant or partly obscured. "
+            "For each frame evaluate every category independently: categories overlap and are not mutually exclusive. "
+            "A refuse collection truck counts as garbage_truck, truck and vehicle at the same time. "
+            "Fire trucks that are trucks also count as truck and vehicle; ambulances, police and delivery vehicles also count as vehicle. "
+            "Do not stop at generic truck when visible refuse collection equipment identifies a specialized truck. "
             "For count fields use the maximum simultaneous visible count in any one frame, never sum across frames. "
             "Return null when not assessable, zero/false only when confidently absent. "
             "For event fields report visible evidence, not guesses about actions outside the images. "

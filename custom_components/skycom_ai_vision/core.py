@@ -81,6 +81,18 @@ def validate_result(data,cats):
             if kind=="text":
                 value=clean_text(value,200)
         result[key]=value
+    # Counts are maxima over frames, so only propagate safe lower bounds;
+    # do not sum overlapping categories or counts from different frames.
+    for child,parent in (("garbage_truck","truck"),("truck","vehicle"),
+                         ("car","vehicle"),("motorcycle","vehicle"),
+                         ("bus","vehicle"),("ambulance","vehicle"),
+                         ("police","vehicle"),("fire_truck","vehicle"),
+                         ("delivery_vehicle","vehicle")):
+        count=result.get(child)
+        if type(count) is int and count>0 and parent in result:
+            current=result[parent]
+            if current is None or (type(current) is int and current<count):
+                result[parent]=count
     return {"objects":result,"description":clean_text(data["description"],600)}
 
 def present(value):

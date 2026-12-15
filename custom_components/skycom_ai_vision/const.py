@@ -1,7 +1,7 @@
 """Constants for AI Vision."""
 DOMAIN = "skycom_ai_vision"
 PLATFORMS = ["sensor", "binary_sensor", "event", "image", "switch", "button", "number", "select"]
-VERSION = "0.1.0"
+VERSION = "0.1.2"
 DEFAULT_MODEL = "gpt-5.4-mini"
 # Standard USD per million tokens; update rates when provider pricing changes.
 RATES = {"gpt-5.4-mini": (0.75, 4.50), "gpt-5.4": (2.50, 15.00), "gpt-5.2": (1.75, 14.00)}
@@ -22,7 +22,7 @@ BUILTINS = {
     "bicycle": ("Bicycle", "Bicycle."),
     "truck": ("Truck", "Truck, including specialized trucks."),
     "bus": ("Bus", "Bus or coach."),
-    "garbage_truck": ("Garbage truck", "Recognizable refuse collection truck, not an ordinary cargo truck."),
+    "garbage_truck": ("Garbage truck", "Refuse collection truck (garbage, rubbish, waste, sanitation, recycling). Look for a compactor or enclosed refuse body, loading hopper, bin-lift arms or rear/side collection equipment. Municipal waste markings (e.g. OLO) support identification when the body matches; color alone is insufficient. Includes rear, side and front loaders."),
     "ambulance": ("Ambulance", "Visibly identifiable ambulance, not a generic van."),
     "police": ("Police vehicle", "Visibly marked police vehicle only."),
     "fire_truck": ("Fire truck", "Visibly identifiable firefighting vehicle."),

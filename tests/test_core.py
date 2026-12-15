@@ -84,3 +84,37 @@ def test_history_bound():
     for i in range(120):
         l.record({"n":i})
     assert len(l.data["history"])==100 and l.data["history"][0]["n"]==20
+
+
+@pytest.mark.parametrize("truck,vehicle,expected_truck,expected_vehicle", [
+    (0,0,1,1), (None,None,1,1), (2,8,2,8), (0,5,1,5),
+])
+def test_garbage_truck_hierarchy(truck,vehicle,expected_truck,expected_vehicle):
+    cats=categories("[]")
+    data=result(cats)
+    data["objects"].update(garbage_truck=1,truck=truck,vehicle=vehicle)
+    parsed=validate_result(data,cats)["objects"]
+    assert parsed["garbage_truck"]==1
+    assert parsed["truck"]==expected_truck
+    assert parsed["vehicle"]==expected_vehicle
+
+
+def test_generic_truck_is_not_assumed_to_be_garbage_truck():
+    cats=categories("[]")
+    data=result(cats)
+    data["objects"].update(truck=1,garbage_truck=0)
+    parsed=validate_result(data,cats)["objects"]
+    assert parsed["truck"]==1 and parsed["vehicle"]==1
+    assert parsed["garbage_truck"]==0
+    data["objects"]["garbage_truck"]=None
+    assert validate_result(data,cats)["objects"]["garbage_truck"] is None
+
+
+def test_prompt_specialized_vehicle_overlap():
+    cats=categories("[]")
+    req=payload([b"abc"],cats,DEFAULTS)
+    prompt=req["input"][0]["content"][0]["text"]
+    assert "not mutually exclusive" in prompt
+    assert "garbage_truck, truck and vehicle" in prompt
+    assert "bin-lift" in prompt
+    assert "color alone is insufficient" in prompt
